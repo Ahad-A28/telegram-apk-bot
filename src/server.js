@@ -3,21 +3,20 @@
 require('dotenv').config();
 const express = require('express');
 const { bot } = require('./bot');
-const { registerStartHandlers ,registerDebugFileId} = require('./handlers/start');
+const { registerStartHandlers  } = require('./handlers/start');
+const { registerAdminHandlers } = require('./handlers/admin')
  
 
 const app = express();
 
 app.use(express.json());
 
+registerAdminHandlers(bot);
 registerStartHandlers(bot);
-registerDebugFileId(bot);
+ 
 
-// Register main handlers
-registerStartHandlers(bot);
 
-// Register debug handler (for file_id)
- ;
+
 
 // Start bot
 bot.launch().then(() => console.log('Telegram bot started'));
